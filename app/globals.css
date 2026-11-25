@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Palette pulled from the Google Flow footage so the page and the video read as one surface. */
+@theme {
+  --color-milk: #e7d7bc;   /* studio backdrop in the hero clip */
+  --color-sand: #c2b094;   /* backdrop at the end of the assemble clip */
+  --color-foam: #fbf5ea;   /* whipped cream */
+  --color-steep: #2b160b;  /* black tea at the bottom of the cup */
+  --color-amber: #9a4f17;  /* tea held up to the light */
+  --color-crumb: #6e4630;  /* biscuit crumble */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bagel), ui-rounded, "Arial Rounded MT Bold", sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-milk);
+  color: var(--color-steep);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-steep);
+  color: var(--color-foam);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Nav switches colour while the story is in its dark chapters. */
+.tone-ink {
+  color: var(--color-steep);
+  transition: color 0.4s ease;
+}
+html[data-tone="dark"] .tone-ink {
+  color: var(--color-foam);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom cursor only where there is a real mouse. */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep the normal text cursor in form fields. */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor :is(input, textarea, select) {
+    cursor: auto !important;
+  }
+}
+
+@keyframes drip {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(300%); }
 }
