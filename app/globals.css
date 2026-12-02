@@ -2,12 +2,14 @@
 
 /* Palette pulled from the Google Flow footage so the page and the video read as one surface. */
 @theme {
-  --color-milk: #e7d7bc;   /* studio backdrop in the hero clip */
-  --color-sand: #c2b094;   /* backdrop at the end of the assemble clip */
-  --color-foam: #fbf5ea;   /* whipped cream */
-  --color-steep: #2b160b;  /* black tea at the bottom of the cup */
-  --color-amber: #9a4f17;  /* tea held up to the light */
-  --color-crumb: #6e4630;  /* biscuit crumble */
+  --color-milk: #e7d7bc;    /* studio backdrop in the hero clip */
+  --color-sand: #c2b094;    /* backdrop at the end of the assemble clip */
+  --color-cream: #f5ecdc;   /* tabletop at the end of the story: the page colour everywhere else */
+  --color-foam: #fbf5ea;    /* whipped cream */
+  --color-steep: #2b160b;   /* black tea at the bottom of the cup */
+  --color-amber: #9a4f17;   /* tea held up to the light */
+  --color-caramel: #e08a2e; /* caramel drizzle: badges and highlights, always with steep text */
+  --color-crumb: #6e4630;   /* biscuit crumble */
 }
 
 @theme inline {
@@ -16,7 +18,7 @@
 }
 
 html {
-  background: var(--color-milk);
+  background: var(--color-cream);
   color: var(--color-steep);
 }
 
@@ -43,6 +45,17 @@ body {
 }
 html[data-tone="dark"] .tone-ink {
   color: var(--color-foam);
+}
+
+/* Filled cart pill: dark on light chapters, flips to cream on dark ones. */
+.tone-fill {
+  background: var(--color-steep);
+  color: var(--color-foam);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+html[data-tone="dark"] .tone-fill {
+  background: var(--color-foam);
+  color: var(--color-steep);
 }
 
 /* Lenis */
