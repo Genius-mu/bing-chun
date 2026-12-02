@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ProductCard from "@/components/ProductCard";
+import ProductGrid from "@/components/ProductGrid";
 import { PRODUCTS } from "@/lib/products";
 
 export const metadata: Metadata = {
@@ -9,16 +9,19 @@ export const metadata: Metadata = {
 
 export default function ShopPage() {
   return (
-    <section className="px-5 pb-28 pt-32 md:px-10 md:pt-40">
+    <section className="px-5 pb-28 pt-28 md:px-10 md:pt-36">
       <div className="mx-auto max-w-6xl">
-        <h1 className="font-display text-6xl leading-[0.9] md:text-9xl">The menu</h1>
-        <p className="mt-5 max-w-md text-lg text-steep/75">
-          Every drink comes in regular or large, with extra scoops and toppings if you want them.
-        </p>
-        <div className="mt-14 grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {PRODUCTS.map((p, i) => (
-            <ProductCard key={p.slug} product={p} featured={i === 0} />
-          ))}
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-sm font-medium uppercase tracking-[0.14em] text-amber">{PRODUCTS.length} ice cream drinks</p>
+            <h1 className="mt-3 font-display text-6xl leading-[0.9] md:text-9xl">The menu</h1>
+          </div>
+          <p className="max-w-sm text-lg text-steep/75 md:pb-3">
+            Every drink comes in regular or large, with extra scoops and toppings if you want them.
+          </p>
+        </div>
+        <div className="mt-12 md:mt-16">
+          <ProductGrid />
         </div>
       </div>
     </section>
