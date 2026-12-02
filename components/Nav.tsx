@@ -38,7 +38,7 @@ export default function Nav() {
 
   return (
     <header
-      className={`tone-ink fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-3.5 transition-[background-color,box-shadow] duration-300 md:px-10 md:py-4 ${
+      className={`tone-ink fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-3.5 md:px-10 md:py-4 ${
         solid ? "bg-cream/85 shadow-[0_1px_0_rgba(43,22,11,0.08)] backdrop-blur-md" : ""
       }`}
     >
@@ -56,7 +56,7 @@ export default function Nav() {
         <button
           type="button"
           onClick={open}
-          className="tone-fill flex items-center gap-2 rounded-full py-2 pl-4 pr-2 transition-transform hover:scale-[1.03]"
+          className="tone-fill flex items-center gap-2 rounded-full py-2 pl-4 pr-2 hover:scale-[1.03]"
           aria-label={count > 0 ? `Open cart, ${count} items` : "Open cart"}
         >
           Cart

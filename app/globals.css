@@ -41,7 +41,7 @@ body {
 /* Nav switches colour while the story is in its dark chapters. */
 .tone-ink {
   color: var(--color-steep);
-  transition: color 0.4s ease;
+  transition: color 0.4s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 }
 html[data-tone="dark"] .tone-ink {
   color: var(--color-foam);
@@ -51,7 +51,7 @@ html[data-tone="dark"] .tone-ink {
 .tone-fill {
   background: var(--color-steep);
   color: var(--color-foam);
-  transition: background-color 0.4s ease, color 0.4s ease;
+  transition: background-color 0.4s ease, color 0.4s ease, transform 0.2s ease;
 }
 html[data-tone="dark"] .tone-fill {
   background: var(--color-foam);
