@@ -78,7 +78,7 @@ export default function CartDrawer() {
                       <li key={item.id} className="flex gap-4 py-5">
                         <div
                           className="h-24 w-20 shrink-0 overflow-hidden rounded-2xl"
-                          style={{ background: product.image ? "#e7d7bc" : `color-mix(in srgb, ${product.accent} 16%, #efe3cd)` }}
+                          style={{ background: product.tint }}
                         >
                           <ProductVisual product={product} className="relative h-full w-full" />
                         </div>

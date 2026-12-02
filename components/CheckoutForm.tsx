@@ -10,7 +10,7 @@ import { useHydrated } from "@/lib/useHydrated";
 import { describeOptions } from "./CartDrawer";
 
 const field =
-  "mt-2 w-full rounded-2xl border-[1.5px] border-steep/20 bg-foam px-4 py-3.5 text-base outline-none transition-colors focus:border-steep";
+  "mt-2 w-full rounded-2xl border-[1.5px] border-steep/15 bg-foam px-4 py-3.5 text-base outline-none transition-colors hover:border-steep/35 focus:border-steep";
 
 export default function CheckoutForm() {
   const hydrated = useHydrated();
@@ -23,9 +23,13 @@ export default function CheckoutForm() {
 
   if (items.length === 0) {
     return (
-      <div className="mt-10">
-        <p className="text-lg">Your cart is empty, so there&apos;s nothing to pay for yet.</p>
-        <Link href="/shop" className="mt-5 inline-block rounded-full bg-steep px-7 py-4 text-foam">
+      <div className="mt-10 max-w-lg rounded-[28px] bg-foam p-7 ring-1 ring-steep/5 md:p-9">
+        <p className="font-display text-3xl">Nothing in the cup yet.</p>
+        <p className="mt-3 text-lg text-steep/75">Your cart is empty, so there&apos;s nothing to pay for yet.</p>
+        <Link
+          href="/shop"
+          className="mt-6 inline-block rounded-full bg-steep px-7 py-4 font-medium text-foam transition-colors hover:bg-amber"
+        >
           See the menu
         </Link>
       </div>
@@ -101,7 +105,7 @@ export default function CheckoutForm() {
         </label>
       </div>
 
-      <aside className="h-fit rounded-[28px] bg-foam p-6 md:p-8">
+      <aside className="h-fit rounded-[28px] bg-foam p-6 ring-1 ring-steep/5 md:sticky md:top-24 md:p-8">
         <h2 className="font-display text-3xl">Your order</h2>
         <ul className="mt-5 divide-y divide-steep/10">
           {items.map((item) => (
