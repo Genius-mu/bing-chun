@@ -19,7 +19,7 @@ export default function ProductCard({ product }: { product: Product }) {
         style={{ background: product.tint }}
       >
         <ProductVisual product={product} className="absolute inset-0 h-full w-full" />
-        <span className="absolute left-3 top-3 rounded-full bg-foam/90 px-3 py-1 text-sm font-medium tabular-nums md:left-4 md:top-4">
+        <span className="absolute left-3 top-3 hidden rounded-full bg-foam/90 px-3 py-1 text-sm font-medium tabular-nums sm:block md:left-4 md:top-4">
           {formatNaira(product.price)}
         </span>
         <span className="absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-foam/90 transition-colors duration-300 group-hover:bg-steep group-hover:text-foam md:bottom-4 md:right-4 md:h-11 md:w-11">
@@ -28,6 +28,7 @@ export default function ProductCard({ product }: { product: Product }) {
       </div>
       <h3 className="mt-4 px-1 font-display text-xl leading-tight md:text-2xl">{product.name}</h3>
       <p className="mt-1 px-1 text-sm leading-snug text-steep/70 md:text-[0.95rem]">{product.short}</p>
+      <p className="mt-2 px-1 font-medium tabular-nums sm:hidden">{formatNaira(product.price)}</p>
     </Link>
   );
 }
