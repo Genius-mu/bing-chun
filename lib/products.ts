@@ -16,6 +16,7 @@ export type Product = {
   // Top to bottom: topping, cream, scoop, drink.
   layers: [Layer, Layer, Layer, Layer];
   accent: string;
+  tint: string; // card and page background for this flavour
 };
 
 export const SIZES = [
@@ -50,6 +51,7 @@ export const PRODUCTS: Product[] = [
       { name: "Black tea over ice", color: "#8B4A1C" },
     ],
     accent: "#8B4A1C",
+    tint: "#ecdfc7",
   },
   {
     slug: "matcha-ice-cream-latte",
@@ -65,6 +67,7 @@ export const PRODUCTS: Product[] = [
       { name: "Iced matcha milk", color: "#88A94E" },
     ],
     accent: "#5E7A2E",
+    tint: "#dce7bd",
   },
   {
     slug: "zobo-ice-cream-float",
@@ -80,6 +83,7 @@ export const PRODUCTS: Product[] = [
       { name: "Zobo over ice", color: "#8E1B3A" },
     ],
     accent: "#8E1B3A",
+    tint: "#f6cfd5",
   },
   {
     slug: "caramel-coffee-float",
@@ -95,6 +99,7 @@ export const PRODUCTS: Product[] = [
       { name: "Cold brew over ice", color: "#3B2214" },
     ],
     accent: "#5A3418",
+    tint: "#ecd0aa",
   },
   {
     slug: "mango-yoghurt-tea",
@@ -110,6 +115,7 @@ export const PRODUCTS: Product[] = [
       { name: "Jasmine green tea", color: "#D3BC62" },
     ],
     accent: "#B9771A",
+    tint: "#ffd9a6",
   },
 ];
 
