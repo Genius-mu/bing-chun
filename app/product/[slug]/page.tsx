@@ -36,7 +36,7 @@ export default async function ProductPage({ params }: Props) {
       <section
         className="px-5 pb-24 pt-24 md:px-10 md:pt-28"
         style={{
-          background: `linear-gradient(180deg, color-mix(in srgb, ${product.tint} 65%, var(--color-cream)) 0%, var(--color-cream) 720px)`,
+          background: `linear-gradient(180deg, color-mix(in srgb, ${product.tint} 45%, var(--color-cream)) 0%, var(--color-cream) 720px)`,
         }}
       >
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.05fr_1fr] md:gap-16">

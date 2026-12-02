@@ -5,26 +5,31 @@ import { DELIVERY_ZONES } from "@/lib/delivery";
 // Cream melting over the top edge of the footer. A pattern tile, so drips never stretch.
 function Drip() {
   const drips = [
-    [38, 24, 46],
-    [150, 16, 32],
-    [282, 20, 40],
-    [392, 12, 26],
+    [40, 30, 52],
+    [142, 14, 26],
+    [232, 22, 42],
+    [334, 12, 20],
+    [410, 34, 58],
+    [522, 16, 32],
+    [610, 24, 46],
+    [690, 10, 22],
   ]; // x, width, depth
-  let d = "M0 0 V12";
+  const band = 6; // covers the seam with the section above
+  let d = `M0 0 V${band}`;
   for (const [x, w, depth] of drips) {
     const r = w / 2;
-    d += ` H${x - 7} C${x - 2} 12 ${x} 15 ${x} 20 V${depth - r} A${r} ${r} 0 0 0 ${x + w} ${depth - r} V20 C${x + w} 15 ${x + w + 2} 12 ${x + w + 7} 12`;
+    d += ` H${x - 10} C${x - 3} ${band} ${x} ${band + 4} ${x} ${band + 12} V${depth - r} A${r} ${r} 0 0 0 ${x + w} ${depth - r} V${band + 12} C${x + w} ${band + 4} ${x + w + 3} ${band} ${x + w + 10} ${band}`;
   }
-  d += " H480 V0 Z";
+  d += " H720 V0 Z";
 
   return (
-    <svg aria-hidden className="absolute inset-x-0 top-0 h-12 w-full">
+    <svg aria-hidden className="absolute inset-x-0 -top-px h-16 w-full">
       <defs>
-        <pattern id="footer-drip" width="480" height="48" patternUnits="userSpaceOnUse">
+        <pattern id="footer-drip" width="720" height="64" patternUnits="userSpaceOnUse">
           <path d={d} className="fill-cream" />
         </pattern>
       </defs>
-      <rect width="100%" height="48" fill="url(#footer-drip)" />
+      <rect width="100%" height="64" fill="url(#footer-drip)" />
     </svg>
   );
 }
