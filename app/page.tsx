@@ -54,7 +54,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl gap-10 overflow-hidden rounded-[32px] bg-amber p-7 text-foam md:grid-cols-[1fr_1.2fr] md:gap-14 md:p-14">
           <div>
             <h2 className="font-display text-4xl leading-[0.95] md:text-6xl">Delivered cold across Lagos.</h2>
-            <p className="mt-5 max-w-sm text-lg leading-relaxed text-foam/85">
+            <p className="mt-5 max-w-sm text-lg leading-relaxed text-foam/90">
               Or pick your order up from the store for free. You&apos;ll see the delivery fee before you pay.
             </p>
             <Link
@@ -68,7 +68,7 @@ export default function Home() {
             {zones.map((z) => (
               <li key={z.id} className="flex items-center justify-between gap-3 rounded-2xl bg-foam/10 px-5 py-4 ring-1 ring-foam/15">
                 <span className="font-medium">{z.label}</span>
-                <span className="tabular-nums text-foam/80">{formatNaira(z.fee)}</span>
+                <span className="tabular-nums text-foam/90">{formatNaira(z.fee)}</span>
               </li>
             ))}
           </ul>
